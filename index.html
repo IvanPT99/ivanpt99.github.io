@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iván Pérez Talavera, desarrollador full stack</title>
+    <meta name="description"
+        content="Portfolio de Iván Pérez Talavera, desarrollador full stack en Tenerife: aplicaciones de gestión con Java, Spring Boot, Vue y Angular, y desarrollo sobre AEM.">
+    <meta property="og:title" content="Iván Pérez Talavera, desarrollador full stack">
+    <meta property="og:description" content="Aplicaciones de gestión con Java, Spring Boot, Vue y Angular, y desarrollo sobre AEM.">
+    <meta property="og:type" content="website">
+    <meta name="color-scheme" content="dark light">
+    <link rel="icon" href="favicon.ico">
+    <link rel="preload" href="vendor/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles/main.css">
+    <script>
+        /* Aplica tema e idioma antes de pintar para evitar parpadeos */
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                document.documentElement.dataset.theme = t;
+                var l = localStorage.getItem("lang");
+                if (l) document.documentElement.lang = l;
+            } catch (e) { }
+        })();
+    </script>
+    <script src="js/main.js" type="module"></script>
+</head>
+
+<body>
+    <!-- Iconos -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+        <symbol id="i-github" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="M7 17 17 7M8 7h9v9" />
+        </symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="m15 18-6-6 6-6" />
+        </symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="m9 18 6-6-6-6" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </g>
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </g>
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+        </symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+        </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main" data-i18n="skip-link">Saltar al contenido</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top" data-i18n-aria="brand-home" aria-label="Inicio">ivanpt99</a>
+            <nav class="nav" data-i18n-aria="nav-label" aria-label="Principal">
+                <a href="#projects" data-i18n="nav-projects">Proyectos</a>
+                <a href="#experience" data-i18n="nav-experience">Experiencia</a>
+                <a href="#stack" data-i18n="nav-stack">Stack</a>
+                <a href="#about" data-i18n="nav-about">Sobre mí</a>
+                <a href="#contact" data-i18n="nav-contact">Contacto</a>
+            </nav>
+            <div class="header-tools">
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-lang="es">ES</button>
+                    <button type="button" data-lang="en">EN</button>
+                </div>
+                <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="theme-toggle"
+                    aria-label="Cambiar tema">
+                    <svg class="icon theme-icon-dark">
+                        <use href="#i-moon" />
+                    </svg>
+                    <svg class="icon theme-icon-light">
+                        <use href="#i-sun" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- HERO: una casilla de la tabla periódica, la misma gramática que la sección Stack -->
+        <section class="hero container" id="top">
+            <div class="hero-tile" aria-hidden="true">
+                <span class="hero-tile-num">99</span>
+                <span class="hero-tile-sym">Ipt</span>
+                <span class="hero-tile-name" data-i18n="hero-tile-name">Full stack</span>
+                <span class="hero-tile-mass" data-i18n="hero-tile-mass">Desde 2023</span>
+            </div>
+            <div class="hero-text">
+                <h1 class="hero-title">Iván Pérez<br>Talavera</h1>
+                <p class="hero-lead" data-i18n="hero-lead"></p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#projects" data-i18n="hero-cta-projects">Ver proyectos</a>
+                    <a class="btn btn-ghost" href="#contact" data-i18n="hero-cta-contact">Escríbeme</a>
+                    <a class="icon-btn icon-btn-lg" data-link="github" target="_blank" rel="noopener" aria-label="GitHub">
+                        <svg class="icon">
+                            <use href="#i-github" />
+                        </svg>
+                    </a>
+                    <a class="icon-btn icon-btn-lg" data-link="linkedin" target="_blank" rel="noopener"
+                        aria-label="LinkedIn">
+                        <svg class="icon">
+                            <use href="#i-linkedin" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section class="section container" id="projects">
+            <header class="section-head">
+                <h2 data-i18n="projects-title"></h2>
+                <p class="section-intro" data-i18n="projects-intro"></p>
+            </header>
+
+            <h3 class="group-title"><span data-i18n="projects-personal"></span> <span class="group-count"
+                    id="count-personal"></span></h3>
+            <div class="project-features" id="projects-personal"></div>
+
+            <h3 class="group-title"><span data-i18n="projects-work"></span> <span class="group-count"
+                    id="count-work"></span></h3>
+            <div class="project-list" id="projects-work"></div>
+        </section>
+
+        <!-- EXPERIENCIA -->
+        <section class="section container" id="experience">
+            <header class="section-head">
+                <h2 data-i18n="experience-title"></h2>
+            </header>
+            <div class="now" id="current"></div>
+        </section>
+
+        <!-- STACK -->
+        <section class="section container" id="stack">
+            <header class="section-head">
+                <h2 data-i18n="stack-title"></h2>
+                <p class="section-intro" data-i18n="stack-intro"></p>
+            </header>
+            <div class="ptable" id="stack-list">
+                <div class="ptable-bar">
+                    <div class="ptable-filters" role="group" data-i18n-aria="stack-filter" id="stack-filters"></div>
+                    <p class="pt-legend"><span class="pt-pips" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="stack-legend"></span></p>
+                </div>
+                <div class="ptable-layout">
+                    <div class="ptable-grid" id="stack-grid"></div>
+                    <aside class="ptable-detail" id="stack-detail" aria-live="polite"></aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE MÍ -->
+        <section class="section container" id="about">
+            <header class="section-head">
+                <h2 data-i18n="about-title"></h2>
+            </header>
+            <div class="about-grid">
+                <figure class="about-photo">
+                    <img src="media/profile.webp" width="720" height="1280" alt="Iván Pérez Talavera" loading="lazy">
+                </figure>
+                <div class="about-body">
+                    <div class="prose" data-i18n-html="about-text"></div>
+                    <dl class="facts">
+                        <div>
+                            <dt data-i18n="fact-location"></dt>
+                            <dd data-i18n="fact-location-value"></dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="fact-languages"></dt>
+                            <dd data-i18n="fact-languages-value"></dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="section container" id="contact">
+            <div class="contact-grid">
+                <div class="contact-intro">
+                    <header class="section-head">
+                        <h2 data-i18n="contact-title"></h2>
+                    </header>
+                    <p data-i18n="contact-text"></p>
+                    <ul class="contact-links">
+                        <li><a data-link="linkedin" target="_blank" rel="noopener"><svg class="icon">
+                                    <use href="#i-linkedin" />
+                                </svg>LinkedIn<svg class="icon icon-sm">
+                                    <use href="#i-arrow-up-right" />
+                                </svg></a></li>
+                        <li><a data-link="github" target="_blank" rel="noopener"><svg class="icon">
+                                    <use href="#i-github" />
+                                </svg>GitHub<svg class="icon icon-sm">
+                                    <use href="#i-arrow-up-right" />
+                                </svg></a></li>
+                    </ul>
+                </div>
+
+                <form class="contact-form" id="contact-form" method="POST">
+                    <div class="field-row">
+                        <label class="field">
+                            <span data-i18n="form-name">Nombre</span>
+                            <input type="text" name="name" autocomplete="name" required>
+                        </label>
+                        <label class="field">
+                            <span data-i18n="form-email">Correo electrónico</span>
+                            <input type="email" name="email" autocomplete="email" required>
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span data-i18n="form-subject">Asunto</span>
+                        <input type="text" name="subject" required>
+                    </label>
+                    <label class="field">
+                        <span data-i18n="form-message">Mensaje</span>
+                        <textarea name="message" rows="5" required></textarea>
+                    </label>
+                    <div class="form-footer">
+                        <button type="submit" class="btn btn-primary" data-i18n="form-submit">Enviar mensaje</button>
+                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        <p>© <span id="year">2026</span> Iván Pérez Talavera</p>
+        <p><strong>IPT Solutions.</strong> <span data-i18n="footer-slogan"></span></p>
+    </footer>
+
+    <!-- Detalle de proyecto -->
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-shell">
+            <div class="dialog-bar">
+                <span class="meta" id="dialog-kicker"></span>
+                <div class="dialog-nav">
+                    <button type="button" class="icon-btn" id="dialog-prev" data-i18n-aria="project-prev">
+                        <svg class="icon">
+                            <use href="#i-chevron-left" />
+                        </svg>
+                    </button>
+                    <span class="meta dialog-count" id="dialog-count"></span>
+                    <button type="button" class="icon-btn" id="dialog-next" data-i18n-aria="project-next">
+                        <svg class="icon">
+                            <use href="#i-chevron-right" />
+                        </svg>
+                    </button>
+                    <button type="button" class="icon-btn" id="dialog-close" data-i18n-aria="close">
+                        <svg class="icon">
+                            <use href="#i-close" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="dialog-scroll" id="dialog-body"></div>
+        </div>
+    </dialog>
+
+    <!-- Visor de imagen a pantalla completa -->
+    <dialog class="lightbox" id="lightbox">
+        <button type="button" class="icon-btn lightbox-close" id="lightbox-close" data-i18n-aria="close">
+            <svg class="icon">
+                <use href="#i-close" />
+            </svg>
+        </button>
+        <div class="lightbox-stage" id="lightbox-stage"></div>
+    </dialog>
+</body>
+
+</html>
