@@ -86,6 +86,18 @@ const usesTech = (project, tech) =>
     flatStack(project).some((n) => tech.match.some((m) => norm(n) === norm(m) || norm(n).startsWith(`${norm(m)} `)));
 const projectsUsing = (tech) => projects.filter((p) => usesTech(p, tech));
 
+// La ficha se guarda aquí porque en móvil vive dentro de la tabla, que se vuelve a pintar al cambiar de idioma
+const stackDetail = $("#stack-detail");
+const stackLayout = stackDetail.parentElement;
+const stackNarrow = matchMedia("(max-width: 960px)");
+
+/** En pantallas estrechas la ficha se abre bajo la fila de la casilla pulsada; en el resto, en su columna */
+function placeStackDetail() {
+    const tile = $('#stack-grid .pt-tile[aria-pressed="true"]');
+    if (!stackNarrow.matches) stackLayout.append(stackDetail);
+    else if (tile.nextElementSibling !== stackDetail) tile.after(stackDetail);
+}
+
 function renderStack() {
     // La entrada escalonada solo se anima la primera vez (no al cambiar de idioma)
     const box = $("#stack-list");
@@ -100,6 +112,7 @@ function renderStack() {
             </button>`)
         .join("");
 
+    stackLayout.append(stackDetail);
     $("#stack-grid").innerHTML = stack
         .map((tech, i) => {
             const used = projectsUsing(tech).length;
@@ -129,8 +142,8 @@ function updateStack() {
 
     const tech = stack.find((s) => s.sym === stackSelected);
     const used = projectsUsing(tech);
-    $("#stack-detail").className = `ptable-detail g-${tech.group}`;
-    $("#stack-detail").innerHTML = `
+    stackDetail.className = `ptable-detail g-${tech.group}`;
+    stackDetail.innerHTML = `
         <div class="pt-detail-head">
             <span class="pt-detail-sym">${esc(tech.sym)}</span>
             <div>
@@ -145,7 +158,10 @@ function updateStack() {
                 ? `<div class="pt-detail-projects">${used.map(projectLink).join("")}</div>`
                 : `<p>${t("stack-used-none")}</p>`}
         </div>`;
+    placeStackDetail();
 }
+
+stackNarrow.addEventListener("change", placeStackDetail);
 
 $("#stack-filters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter]");
@@ -162,11 +178,12 @@ $("#stack-grid").addEventListener("click", (e) => {
     const tile = e.target.closest(".pt-tile");
     if (!tile) return;
     stackSelected = tile.dataset.sym;
+    const before = tile.getBoundingClientRect().top;
     updateStack();
-    // En móvil el detalle queda encima de la tabla: lo traemos a la vista
-    if (matchMedia("(max-width: 960px)").matches) {
-        $("#stack-detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
+    if (!stackNarrow.matches) return;
+    // Al mudarse la ficha, la tabla se recoloca: que la casilla pulsada no se mueva bajo el dedo
+    window.scrollBy({ top: tile.getBoundingClientRect().top - before, behavior: "instant" });
+    stackDetail.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
 /* ---------- Proyectos ---------- */
@@ -315,6 +332,11 @@ function openProject(id, imageIndex = 0) {
             </div>`)
         .join("");
 
+    const solves = project.solves
+        ? `<h3>${t("project-solves")}</h3>
+            <dl class="solves">${loc(project.solves).map((s) => `<div><dt>${esc(s.problem)}</dt><dd>${esc(s.answer)}</dd></div>`).join("")}</dl>`
+        : "";
+
     const content = document.createElement("div");
     content.className = "dialog-content";
     content.innerHTML = `
@@ -322,6 +344,7 @@ function openProject(id, imageIndex = 0) {
             ${projectMeta(project)}
             <h2 id="dialog-title">${esc(loc(project.title))}</h2>
             <p class="dialog-lead">${esc(loc(project.long))}</p>
+            ${solves}
             <h3>${t("project-highlights")}</h3>
             <ul class="checklist">${loc(project.highlights).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
         </div>

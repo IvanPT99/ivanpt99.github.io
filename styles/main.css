@@ -388,8 +388,10 @@ ol {
     transition: color .2s;
 }
 
-.nav a:hover {
-    color: var(--text);
+@media (hover: hover) {
+    .nav a:hover {
+        color: var(--text);
+    }
 }
 
 .nav a.is-active {
@@ -1715,6 +1717,20 @@ ol {
     background: var(--accent);
 }
 
+/* Qué resuelve: el problema en negrita y, debajo, cómo lo resuelve. */
+.solves {
+    display: grid;
+    gap: 18px;
+}
+
+.solves dt {
+    font-weight: 650;
+}
+
+.solves dd {
+    margin: 4px 0 0;
+}
+
 .dialog-side {
     align-self: start;
     padding-left: clamp(0px, 3vw, 32px);
@@ -1854,38 +1870,13 @@ html[data-vt="theme"]::view-transition-new(root) {
    Responsive
    ========================================================= */
 @media (max-width: 960px) {
-    :root {
-        --header-h: 108px;
-    }
-
-    /* En móvil la navegación pasa a una segunda fila desplazable */
+    /* Tableta: todo cabe en una fila si se aprieta un poco */
     .header-inner {
-        height: auto;
-        flex-wrap: wrap;
-        gap: 0 16px;
-        padding-top: 10px;
-    }
-
-    .header-tools {
-        margin-left: auto;
-    }
-
-    .nav {
-        order: 3;
-        width: calc(100% + var(--gutter) * 2);
-        margin: 6px calc(var(--gutter) * -1) 0;
-        padding: 0 calc(var(--gutter) - 12px) 4px;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-
-    .nav::-webkit-scrollbar {
-        display: none;
+        gap: 16px;
     }
 
     .nav a {
-        flex: none;
-        padding-block: 10px;
+        padding-inline: 8px;
     }
 
     .feature,
@@ -1909,10 +1900,18 @@ html[data-vt="theme"]::view-transition-new(root) {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    /* La ficha se abre dentro de la tabla, bajo la casilla pulsada (la coloca main.js) */
+    .ptable-grid {
+        grid-auto-rows: minmax(100px, auto);
+        overflow-anchor: none;
+    }
+
     .ptable-detail {
         position: relative;
         top: 0;
-        order: -1;
+        grid-column: 1 / -1;
+        align-content: start;
+        scroll-margin-block: 24px;
     }
 
     .dialog-side {
@@ -1924,26 +1923,194 @@ html[data-vt="theme"]::view-transition-new(root) {
 }
 
 @media (max-width: 720px) {
+    /*
+     * La cabecera son dos filas: marca y ajustes, y la navegación. Al bajar, la primera se esconde
+     * (top negativo) y solo queda fija la navegación.
+     */
+    :root {
+        --brand-h: 56px;
+        --header-h: 64px;
+    }
+
+    .site-header {
+        top: calc(var(--brand-h) * -1);
+    }
+
+    .header-inner {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 0 16px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        height: var(--brand-h);
+    }
+
+    .header-tools {
+        margin-left: auto;
+    }
+
+    .lang-switch button {
+        min-width: 38px;
+        padding-block: 8px;
+    }
+
+    /* Un periodo de la tabla: cinco casillas que siempre caben; la letra se estrecha, no se corta */
+    .nav {
+        order: 3;
+        width: 100%;
+        height: var(--header-h);
+        gap: 4px;
+        padding-block: 8px;
+    }
+
+    .nav a,
+    .nav a.is-active {
+        position: relative;
+        display: grid;
+        place-items: center;
+        flex: 1 1 auto;
+        padding: 0 2px;
+        border: 1px solid var(--line);
+        border-radius: var(--r-tile);
+        font-size: clamp(.8125rem, 3.6vw, .9375rem);
+        font-stretch: var(--narrow);
+        white-space: nowrap;
+        overflow: hidden;
+        transition: color .2s, border-color .2s, background-color .2s;
+    }
+
+    .nav a.is-active {
+        border-color: var(--accent);
+        box-shadow: inset 0 3px 0 var(--accent);
+        background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    }
+
     .hero {
         grid-template-columns: minmax(0, 1fr);
         gap: 32px;
-        padding-top: 40px;
+        padding-top: 20px;
+        padding-bottom: 72px;
     }
 
+    /* Casilla a todo el ancho: símbolo a la izquierda, nombre a la derecha */
     .hero-tile {
-        width: min(200px, 56vw);
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: 1fr auto;
+        align-items: end;
+        column-gap: 16px;
+        aspect-ratio: auto;
+        height: clamp(156px, 46vw, 230px);
+        padding: 18px 20px 20px;
+    }
+
+    .hero-tile-num {
+        top: 16px;
+        left: 20px;
     }
 
     .hero-tile-sym {
-        font-size: clamp(3.5rem, 18vw, 5rem);
+        grid-row: 1 / -1;
+        font-size: clamp(4.6rem, 24vw, 8.5rem);
+        line-height: .72;
+        /* El descendente de la «p» cuelga de la línea base */
+        padding-bottom: .16em;
+    }
+
+    .hero-tile-name,
+    .hero-tile-mass {
+        grid-column: 2;
+        text-align: right;
     }
 
     .hero-tile-name {
+        margin-top: 0;
         font-size: var(--fs-17);
     }
 
     .hero-lead {
         font-size: var(--fs-17);
+    }
+
+    /* Cuatro acciones iguales en 2 × 2; los iconos llevan su nombre */
+    .hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 28px;
+    }
+
+    .hero-actions .btn {
+        padding-inline: 8px;
+    }
+
+    .hero-actions .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: auto;
+        font-weight: 600;
+    }
+
+    .hero-actions .icon-btn::after {
+        content: attr(aria-label);
+    }
+
+    .section {
+        padding-block: 64px;
+    }
+
+    .section-head {
+        margin-bottom: 32px;
+    }
+
+    .group-title {
+        margin-bottom: 28px;
+    }
+
+    .project-features {
+        margin-bottom: 72px;
+    }
+
+    .feature {
+        gap: 20px;
+    }
+
+    .row {
+        gap: 18px;
+        padding-block: 24px;
+    }
+
+    /* Con el título partido por igual, «front-end» se cortaba por el guion */
+    .row-info h4 {
+        font-size: 1.5rem;
+        text-wrap: wrap;
+    }
+
+    /* Sin capturas la portada no enseña nada: basta una franja, y la nota de acceso ya lo explica debajo */
+    .row .cover-note {
+        display: none;
+    }
+
+    .row .cover:not(:has(.cover-lines)) {
+        aspect-ratio: auto;
+        height: 116px;
+    }
+
+    .row .cover-text:not(.cover-text--sm) {
+        font-size: 2.6rem;
+    }
+
+    .btn-sm {
+        height: 44px;
+    }
+
+    .card-actions .btn {
+        flex: 1 1 auto;
     }
 
     .now-facts,
@@ -1992,16 +2159,20 @@ html[data-vt="theme"]::view-transition-new(root) {
     }
 
     .ptable-filters {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        margin-inline: calc(var(--gutter) * -1);
-        padding-inline: var(--gutter);
-        scrollbar-width: none;
+        gap: 6px;
+    }
+
+    .pt-filter {
+        flex: 1 0 auto;
+        justify-content: center;
+        gap: 6px;
+        height: 40px;
+        padding-inline: 10px;
     }
 
     .ptable-grid {
         grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-        grid-auto-rows: 82px;
+        grid-auto-rows: minmax(82px, auto);
         gap: 5px;
     }
 
@@ -2048,5 +2219,21 @@ html[data-vt="theme"]::view-transition-new(root) {
         width: 60px;
         height: 60px;
         font-size: var(--fs-28);
+    }
+}
+
+@media (max-width: 380px) {
+    .nav {
+        gap: 3px;
+    }
+
+    .nav a,
+    .nav a.is-active {
+        padding-inline: 0;
+        font-stretch: 75%;
+    }
+
+    .hero-tile-mass {
+        font-size: var(--fs-12);
     }
 }
