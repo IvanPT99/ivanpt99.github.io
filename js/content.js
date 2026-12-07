@@ -568,27 +568,30 @@ export const projects = [
         date: "2023",
         role: { es: "Full stack, en solitario", en: "Full stack, solo project" },
         short: {
-            es: "Minijuego web inspirado en Wordle con temática de la saga Souls.",
-            en: "Web mini-game inspired by Wordle, themed around the Souls series.",
+            es: "Juego web tipo Loldle: adivinas el jefe de la saga Souls a partir de sus atributos.",
+            en: "Loldle-style web game: you guess the Souls boss from its attributes.",
         },
         long: {
-            es: "Adivinas palabras de la saga con pistas y colores, como en Wordle. Lo hice pensando en la comunidad: cada día hay un reto nuevo para compartir el resultado.",
-            en: "You guess words from the series with hints and colours, like Wordle. I made it for the community: there's a new challenge every day to share your result.",
+            es: "Cada intento compara el jefe que eliges con el del día en arma, elemento, raza, género, movimiento y juego, y marca cada dato en verde, amarillo o rojo. Hay un reto nuevo cada día para todos.",
+            en: "Each guess compares the boss you pick with the day's boss on weapon, element, race, gender, movement and game, marking each one green, yellow or red. There's a new challenge every day for everyone.",
         },
         highlights: {
             es: [
                 "Reto diario y modo Boss Rush para seguir jugando.",
-                "Front en Vue y Vite sobre una API propia en Laravel.",
+                "Registro de usuarios, amigos y ranking general y entre amigos.",
+                "Front en Vue 3 con Tailwind sobre una API REST propia en Laravel.",
             ],
             en: [
                 "Daily challenge, plus a Boss Rush mode to keep playing.",
-                "Vue and Vite front end on a custom Laravel API.",
+                "Sign-up, friends, and overall and friends-only rankings.",
+                "Vue 3 front end with Tailwind on a custom Laravel REST API.",
             ],
         },
         stack: {
-            frontend: ["Vue.js", "Vite", "Bootstrap", "HTML"],
-            backend: ["PHP", "Laravel"],
-            data: ["MariaDB"],
+            frontend: ["Vue 3", "Vue Router", "TypeScript", "Tailwind CSS", "Flowbite", "Axios"],
+            backend: ["PHP", "Laravel 10"],
+            data: ["MySQL"],
+            workflow: ["Vite", "Docker", "Git"],
         },
         gallery: [
             "media/projects/soulsdle/soulsdle1.webp",
