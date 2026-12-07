@@ -1,4 +1,4 @@
-import { ui, links, projects, current, stack, stackGroups } from "./content.js";
+import { ui, links, projects, current, stack, stackGroups, stackApart } from "./content.js";
 import { createCarousel } from "./carousel.js";
 
 /* ---------- Estado e i18n ---------- */
@@ -59,7 +59,7 @@ function renderCurrent() {
             <div><dt>${t("current-sector")}</dt><dd>${esc(loc(current.sector))}</dd></div>
             <div><dt>${t("current-since")}</dt><dd>${esc(current.since)}</dd></div>
         </dl>
-        <p class="now-summary">${esc(loc(current.summary))}</p>
+        ${current.summary ? `<p class="now-summary">${esc(loc(current.summary))}</p>` : ""}
         <ul class="now-areas" aria-label="${t("current-areas")}">
             ${current.areas
                 .map((a) => `
@@ -113,19 +113,23 @@ function renderStack() {
         .join("");
 
     stackLayout.append(stackDetail);
-    $("#stack-grid").innerHTML = stack
-        .map((tech, i) => {
-            const used = projectsUsing(tech).length;
-            return `
-            <button type="button" class="pt-tile g-${tech.group}${tech.core ? " is-core" : ""}" data-sym="${esc(tech.sym)}" style="--i:${i}">
-                <span class="pt-num">${String(i + 1).padStart(2, "0")}</span>
-                ${used ? `<span class="pt-pips" title="${used} ${t(used === 1 ? "stack-projects-one" : "stack-projects-many")}">${"<i></i>".repeat(used)}</span>` : ""}
-                <span class="pt-sym">${esc(tech.sym)}</span>
-                <span class="pt-name">${esc(loc(tech.name))}</span>
-                ${tech.core ? `<span class="pt-text">${esc(loc(tech.text))}</span><span class="pt-core">${t("stack-core")}</span>` : ""}
-            </button>`;
-        })
-        .join("");
+    const tile = (tech) => {
+        const i = stack.indexOf(tech);
+        const used = projectsUsing(tech).length;
+        return `
+        <button type="button" class="pt-tile g-${tech.group}${tech.core ? " is-core" : ""}" data-sym="${esc(tech.sym)}" style="--i:${i}">
+            <span class="pt-num">${String(i + 1).padStart(2, "0")}</span>
+            ${used ? `<span class="pt-pips" title="${used} ${t(used === 1 ? "stack-projects-one" : "stack-projects-many")}">${"<i></i>".repeat(used)}</span>` : ""}
+            <span class="pt-sym">${esc(tech.sym)}</span>
+            <span class="pt-name">${esc(loc(tech.name))}</span>
+            ${tech.core ? `<span class="pt-text">${esc(loc(tech.text))}</span><span class="pt-core">${t("stack-core")}</span>` : ""}
+        </button>`;
+    };
+    // La tabla principal y, debajo, una fila aparte por grupo (como lantánidos y actínidos)
+    const row = (techs, extra = "") => `<div class="ptable-grid${extra}">${techs.map(tile).join("")}</div>`;
+    $("#stack-grid").innerHTML =
+        row(stack.filter((s) => !stackApart.includes(s.group))) +
+        stackApart.map((g) => row(stack.filter((s) => s.group === g), " is-apart")).join("");
 
     updateStack();
 }
@@ -156,7 +160,7 @@ function updateStack() {
             <span class="meta">${t("stack-used-in")}</span>
             ${used.length
                 ? `<div class="pt-detail-projects">${used.map(projectLink).join("")}</div>`
-                : `<p>${t("stack-used-none")}</p>`}
+                : `<p>${t(stackApart.includes(tech.group) ? "stack-used-offcode" : "stack-used-none")}</p>`}
         </div>`;
     placeStackDetail();
 }
@@ -345,8 +349,8 @@ function openProject(id, imageIndex = 0) {
             <h2 id="dialog-title">${esc(loc(project.title))}</h2>
             <p class="dialog-lead">${esc(loc(project.long))}</p>
             ${solves}
-            <h3>${t("project-highlights")}</h3>
-            <ul class="checklist">${loc(project.highlights).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+            ${project.highlights ? `<h3>${t("project-highlights")}</h3>
+            <ul class="checklist">${loc(project.highlights).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
         </div>
         <aside class="dialog-side">
             <h3>${t("project-stack")}</h3>

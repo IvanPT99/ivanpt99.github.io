@@ -71,6 +71,8 @@
     --g-data: #86C58A;        /* laurisilva */
     --g-cms: #F0567A;         /* tajinaste */
     --g-workflow: #AE97EA;    /* violeta del Teide */
+    --g-creative: #E2C25C;    /* plátano */
+    --g-office: #A6B0B9;      /* basalto */
     color-scheme: dark;
 }
 
@@ -99,6 +101,8 @@
     --g-data: #2F6B3A;
     --g-cms: #C8264E;
     --g-workflow: #5B44A8;
+    --g-creative: #7A6100;
+    --g-office: #4E5A64;
     color-scheme: light;
 }
 
@@ -872,6 +876,8 @@ ol {
 .g-data { --g: var(--g-data); }
 .g-cms { --g: var(--g-cms); }
 .g-workflow { --g: var(--g-workflow); }
+.g-creative { --g: var(--g-creative); }
+.g-office { --g: var(--g-office); }
 
 .ptable {
     display: grid;
@@ -951,6 +957,18 @@ ol {
     grid-template-columns: minmax(0, 1fr) 330px;
     gap: 20px;
     align-items: start;
+}
+
+/* Tabla principal y, debajo, las filas aparte (Creatividad y Ofimática) */
+.ptable-main {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    min-width: 0;
+}
+
+.ptable-grid:not(.is-apart) + .ptable-grid.is-apart {
+    margin-top: 22px;
 }
 
 .ptable-grid {
