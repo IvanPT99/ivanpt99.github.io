@@ -961,6 +961,7 @@ export const stack = [
     { sym: "Af", name: "After Effects", group: "creative", match: ["After Effects"], text: { es: "Textos animados, gráficos y efectos para vídeo.", en: "Animated text, graphics and effects for video." } },
     { sym: "Ps", name: "Photoshop", group: "creative", match: [], text: { es: "Retoque de fotos y montajes.", en: "Photo retouching and composites." } },
     { sym: "Vg", name: "Sony Vegas", group: "creative", match: [], text: { es: "Edición de vídeo: cortes, transiciones y efectos.", en: "Video editing: cuts, transitions and effects." } },
+    { sym: "Ob", name: "OBS Studio", group: "creative", match: ["OBS Studio", "OBS"], text: { es: "Grabación de pantalla y directos.", en: "Screen recording and live streaming." } },
     { sym: "Fg", name: "Figma", group: "creative", match: [], text: { es: "Diseñar las pantallas antes de programarlas.", en: "Designing screens before building them." } },
     { sym: "Cv", name: "Canva", group: "creative", match: ["Canva"], text: { es: "Diseños rápidos para redes, carteles y presentaciones.", en: "Quick designs for social media, posters and presentations." } },
     { sym: "Ad", name: "AutoCAD", group: "creative", match: [], text: { es: "Planos y dibujo técnico.", en: "Plans and technical drawing." } },
