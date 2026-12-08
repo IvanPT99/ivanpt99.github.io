@@ -27,7 +27,7 @@ export const ui = {
         "about-title": "Sobre mí",
         "about-text": `
             <p>Llevo desde 2023 en proyectos de empresa, casi siempre con AEM: front, back e integraciones.</p>
-            <p>Por mi cuenta hago aplicaciones enteras, como el ERP o el EMS, y también piezas pequeñas: plugins, scripts y herramientas como Marketplace Vigía. Soy un adicto a la automatización y a la arquitectura: si algo se repite, acabo haciendo algo que lo haga solo.</p>
+            <p>Por mi cuenta hago aplicaciones enteras, como el ERP o GastoQuest, y también piezas pequeñas: plugins, scripts y herramientas como Marketplace Vigía. Soy un adicto a la automatización y a la arquitectura: si algo se repite, acabo haciendo algo que lo haga solo.</p>
             <p>Fuera del código edito vídeo y foto con Premiere, After Effects, Photoshop y Sony Vegas.</p>
             <p>Acepto proyectos freelance, para empresas o particulares, y escucho cualquier propuesta.</p>`,
         "fact-location": "Ubicación",
@@ -43,7 +43,7 @@ export const ui = {
         "current-sector": "Sector",
         "current-since": "Desarrollando desde",
         "projects-title": "Proyectos",
-        "projects-intro": "Los primeros los he hecho por mi cuenta. Los de clientes son confidenciales, así que van sin capturas.",
+        "projects-intro": "Los primeros los he hecho por mi cuenta. Los de clientes son confidenciales, así que casi todos van sin capturas.",
         "projects-personal": "Hechos por mi cuenta",
         "projects-work": "Para clientes",
         "project-open": "Ver detalle",
@@ -116,7 +116,7 @@ export const ui = {
         "about-title": "About me",
         "about-text": `
             <p>I've been on enterprise projects since 2023, mostly with AEM: front end, back end and integrations.</p>
-            <p>On my own I build whole applications, like the ERP or the EMS, and smaller pieces too: plugins, scripts and tools like Marketplace Vigía. I'm hooked on automation and architecture: if something keeps repeating, I end up building something that does it for me.</p>
+            <p>On my own I build whole applications, like the ERP or GastoQuest, and smaller pieces too: plugins, scripts and tools like Marketplace Vigía. I'm hooked on automation and architecture: if something keeps repeating, I end up building something that does it for me.</p>
             <p>Outside code I edit video and photos with Premiere, After Effects, Photoshop and Sony Vegas.</p>
             <p>I take on freelance projects, for companies or individuals, and I'm happy to hear any proposal.</p>`,
         "fact-location": "Location",
@@ -132,7 +132,7 @@ export const ui = {
         "current-sector": "Sector",
         "current-since": "Building since",
         "projects-title": "Projects",
-        "projects-intro": "The first ones I built on my own. Client work is confidential, so it comes without screenshots.",
+        "projects-intro": "The first ones I built on my own. Client work is confidential, so most of it comes without screenshots.",
         "projects-personal": "Built on my own",
         "projects-work": "For clients",
         "project-open": "View details",
@@ -253,52 +253,6 @@ export const projects = [
             "media/projects/erp/erp6.webp",
         ],
         cover: { logo: "media/projects/erp/logo.webp", tone: "blue" },
-        access: "private",
-        links: [],
-    },
-    {
-        id: "ipt-ems",
-        type: "personal",
-        title: "IPT Solutions EMS",
-        date: "2024",
-        role: { es: "Full stack, en solitario", en: "Full stack, solo project" },
-        short: {
-            es: "Gestión de proyectos, equipos, horas y facturación para empresas de servicios.",
-            en: "Projects, teams, time tracking and billing for service companies.",
-        },
-        long: {
-            es: "Sigue cada proyecto desde que se crea hasta que se factura: se planifica, el equipo apunta sus horas, se asignan recursos y se presupuesta lo que se entrega.",
-            en: "It follows each project from creation to invoice: it gets planned, the team logs its hours, resources are assigned and the work delivered is quoted.",
-        },
-        highlights: {
-            es: [
-                "Registro de horas semanal sobre calendario, con objetivo diario y semanal.",
-                "Proyectos, clientes, usuarios y peticiones.",
-                "Presupuestos y facturas en PDF.",
-                "Roles y permisos, con autenticación JWT.",
-                "Varios idiomas y tema claro y oscuro.",
-            ],
-            en: [
-                "Weekly time tracking on a calendar, with daily and weekly targets.",
-                "Projects, clients, users and requests.",
-                "Quotes and invoices as PDFs.",
-                "Roles and permissions, with JWT authentication.",
-                "Several languages and light and dark themes.",
-            ],
-        },
-        stack: {
-            frontend: ["Vue.js", "Nuxt", "Vuex", "Element UI", "Bootstrap"],
-            backend: ["Java 17", "Spring Boot", "Spring Security", "JWT", "MyBatis", "Hibernate"],
-            data: ["MariaDB"],
-        },
-        gallery: [
-            "media/projects/ipt-ems/ipt-ems-cover.webp",
-            "media/projects/ipt-ems/ipt-ems1.webp",
-            "media/projects/ipt-ems/ipt-ems2.webp",
-            "media/projects/ipt-ems/ipt-ems3.webp",
-            "media/projects/ipt-ems/ipt-ems4.webp",
-            "media/projects/ipt-ems/ipt-ems5.webp",
-        ],
         access: "private",
         links: [],
     },
@@ -606,6 +560,52 @@ export const projects = [
             { kind: "frontend", url: "https://github.com/IvanPT99/Soulsdle-frontend-vue" },
             { kind: "backend", url: "https://github.com/IvanPT99/Souldsle-LARAVEL-backend" },
         ],
+    },
+    {
+        id: "ipt-ems",
+        type: "work",
+        title: "IPT Solutions EMS",
+        date: { es: "2023-2024, rehecho y finalizado en 2026", en: "2023-2024, rebuilt and finished in 2026" },
+        role: { es: "Front-end y estructura del back-end", en: "Front end and back-end structure" },
+        short: {
+            es: "Gestión de proyectos, equipos, horas y facturación para empresas de servicios.",
+            en: "Projects, teams, time tracking and billing for service companies.",
+        },
+        long: {
+            es: "Sigue cada proyecto desde que se crea hasta que se factura: se planifica, el equipo apunta sus horas, se asignan recursos y se presupuesta lo que se entrega. Hice gran parte del front-end, lo terminé de desarrollar en solitario y estructuré el back-end.",
+            en: "It follows each project from creation to invoice: it gets planned, the team logs its hours, resources are assigned and the work delivered is quoted. I built most of the front end, finished it on my own and structured the back end.",
+        },
+        highlights: {
+            es: [
+                "Registro de horas semanal sobre calendario, con objetivo diario y semanal.",
+                "Proyectos, clientes, usuarios y peticiones.",
+                "Presupuestos y facturas en PDF.",
+                "Roles y permisos, con autenticación JWT.",
+                "Varios idiomas y tema claro y oscuro.",
+            ],
+            en: [
+                "Weekly time tracking on a calendar, with daily and weekly targets.",
+                "Projects, clients, users and requests.",
+                "Quotes and invoices as PDFs.",
+                "Roles and permissions, with JWT authentication.",
+                "Several languages and light and dark themes.",
+            ],
+        },
+        stack: {
+            frontend: ["Vue.js", "Nuxt", "Vuex", "Element UI", "Bootstrap"],
+            backend: ["Java 17", "Spring Boot", "Spring Security", "JWT", "MyBatis", "Hibernate"],
+            data: ["MariaDB"],
+        },
+        gallery: [
+            "media/projects/ipt-ems/ipt-ems-cover.webp",
+            "media/projects/ipt-ems/ipt-ems1.webp",
+            "media/projects/ipt-ems/ipt-ems2.webp",
+            "media/projects/ipt-ems/ipt-ems3.webp",
+            "media/projects/ipt-ems/ipt-ems4.webp",
+            "media/projects/ipt-ems/ipt-ems5.webp",
+        ],
+        access: "confidential",
+        links: [],
     },
     {
         id: "archetypes",
@@ -928,7 +928,7 @@ export const stack = [
     { sym: "C#", name: "C# / .NET", group: "backend", match: ["C# / .NET", ".NET", "C#"], text: { es: "BFF en .NET 6, 8 y 10 para frontales en Vue 3.", en: ".NET 6, 8 and 10 BFFs for Vue 3 front ends." } },
     { sym: "Bf", name: "BFF", group: "backend", match: ["BFF"], text: { es: "Backend for Frontend: una capa propia entre el frontal y los servicios de back.", en: "Backend for Frontend: a dedicated layer between the front end and the back-end services." } },
     { sym: "My", name: "MySQL", group: "data", match: ["MySQL"], text: { es: "Modelado relacional y consultas para aplicaciones de gestión.", en: "Relational modelling and queries for business apps." } },
-    { sym: "Mr", name: "MariaDB", group: "data", match: ["MariaDB"], text: { es: "La base de datos de mi EMS y de varios proyectos personales.", en: "The database behind my EMS and several personal projects." } },
+    { sym: "Mr", name: "MariaDB", group: "data", match: ["MariaDB"], text: { es: "La base de datos del EMS y de varios proyectos personales.", en: "The database behind the EMS and several personal projects." } },
     { sym: "Mg", name: "MongoDB", group: "data", match: ["MongoDB"], text: { es: "Documentos cuando el esquema necesita flexibilidad.", en: "Documents when the schema needs flexibility." } },
     { sym: "Sl", name: "SQLite", group: "data", match: ["SQLite"], text: { es: "Una base de datos en un archivo, para apps que guardan todo en local.", en: "A database in a single file, for apps that keep everything local." } },
     { sym: "Fw", name: "Flyway", group: "data", match: ["Flyway"], text: { es: "Migraciones versionadas para que la base de datos evolucione con el código.", en: "Versioned migrations so the database evolves with the code." } },
